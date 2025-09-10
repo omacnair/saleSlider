@@ -1,0 +1,207 @@
+body{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Nunito', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+.slider{
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    height: 400px;
+
+}
+.slider__wrapper{
+    width: 100%;
+    height: 100%;
+  
+}
+/* Отдельный слайд */
+.slider__item{
+    position: absolute;
+    top: 0;
+    left:0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+
+}
+.slider__item:before{
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    pointer-events: none;
+}
+
+/* Активный слайд */
+.slider__item--active{
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Картинка внутри слайда */
+.slider__image{
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    
+}
+
+/* Контейнер для текста/кнопок поверх слайда */
+.slider__item-content{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-10%, -50%);
+    text-align: left;
+    color: #fff;
+}
+
+.slider__item-title{
+    margin: 0 0 10px 0;
+    font-size: 48px;
+    line-height: 1.05;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.slider__item-description{
+    margin: 0 0 14px 0;
+    font-size: 20px;
+    line-height: 1.2;
+    font-weight: 600;
+}
+
+.slider__item-link{
+    color: #fff;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+
+
+/* Общие стили для обеих кнопок */
+.slider__nav-button{
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1000;
+    width: 50px;
+    height: 50px;
+    border: none;
+    border-radius: 50%;
+    background-color: rgba(29, 29, 29, 0.5);
+    color: #fff;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+/*При наведении*/
+.slider__nav-button:hover{
+    background-color: rgba(27, 27, 27, 0.295);
+}
+
+/*Назад*/
+.slider__nav-button--prev{
+    left: 20px;
+}
+/*Вперед*/
+.slider__nav-button--next{
+    right: 20px;
+}
+/*Иконки кнопок*/
+.slider__nav-button svg{
+    display: block;
+    width: 24px;
+    height: 24px;
+    margin: 0 auto;
+    
+}
+
+
+/* Контейнер для точек */
+.slider__indicators{
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    display: flex;
+    gap: 10px;
+}
+
+/* Точка */
+.slider__indicator{
+    width: 8px;
+    height: 8px;
+    border: none;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+/*Активная точка*/
+.slider__indicator--active{
+    background-color:#fff;
+    transform: scale(1.2);
+}
+
+/*При наведении наведении на не активную точку*/
+.slider__indicator:not(.slider__indicator--active):hover{
+    background-color: rgba(255, 255, 255, 0.7);
+}
+
+
+/* ====== Tablet (>=768px and <=1024px) ====== */
+@media (min-width: 768px) and (max-width: 1024px){
+    .slider{ height: 360px; }
+    .slider__item-title{ font-size: 40px; }
+    .slider__item-description{ font-size: 18px; }
+    .slider__item-content{ transform: translate(-20%, -50%); }
+}
+
+/* ====== Mobile (<=767px): turn into simple list ====== */
+@media (max-width: 767px){
+    .slider{ height: auto; overflow: visible; }
+    .slider__wrapper{ height: auto; }
+    .slider__item{
+        position: relative;
+        opacity: 1;
+        visibility: visible;
+        height: auto;
+        margin: 8px 12px 16px;
+        border-radius: 12px;
+        overflow: hidden;
+        background: #000;
+    }
+    .slider__image{
+        width: 100%;
+        height: auto;
+        object-fit: cover;
+        display: block;
+        border-radius: inherit;
+    }
+    .slider__item-content{
+        position: absolute;
+        left: 50%;
+        right: auto;
+        bottom: 16px;
+        top: auto;
+        transform: translateX(-5%);
+        text-align: left;
+        
+    }
+    .slider__item:before{ border-radius: inherit; }
+    .slider__item-title{ font-size: 28px; }
+    .slider__item-description{ font-size: 16px; }
+    .slider__nav-button, .slider__indicators{ display: none; }
+}

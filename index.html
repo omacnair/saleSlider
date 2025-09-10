@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script src="script.js"></script>
+</head>
+<body>
+    <div class="slider">
+        <div class="slider__wrapper "> 
+            <div class="slider__item">
+                <img class="slider__image" src="img/slide1.jpg" alt="">
+                <div class="slider__item-content">
+                    <h1 class="slider__item-title">в выходные<br>дни</h1>
+                    <p class="slider__item-description">Пеперони со скидкой 30%</p>
+                    <a href="#" class="slider__item-link">Условия акции</a>
+                </div>
+            </div>
+            <div class="slider__item">
+                <img class="slider__image" src="img/slide2.jpg" alt="">
+                <div class="slider__item-content">
+                    <h1 class="slider__item-title">Новинки<br>в меню</h1>
+                    <p class="slider__item-description">Позиции со скидкой 10%</p>
+                    <a href="#" class="slider__item-link">Условия акции</a>
+                </div>
+            </div>
+        </div>
+        <!--Кнопки для переключения слайдов-->
+        <button class="slider__nav-button slider__nav-button--prev" type="button" aria-label="Previous slide">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M15.5 19L8.5 12L15.5 5" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </button>
+        <button class="slider__nav-button slider__nav-button--next" type="button" aria-label="Next slide">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M8.5 19L15.5 12L8.5 5" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </button>
+
+        <!--Контейнер для индикаторов-->
+        <div class="slider__indicators">
+        </div>
+    </div>
+</body>
+</html>
